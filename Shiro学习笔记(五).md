@@ -48,3 +48,28 @@ DelegatingFilterProxy会找到名称为shiroFilter的bean,并将fliter操作委�
 
 ###  过滤器链
 ![过滤器类结构](attachment/img/5/filter-class-hierarchy.png)
+
+### 与Spring集成
+- org.apache.shiro.spring.LifecycleBeanPostProcessor: 配置此bean可以使任何实现Initiable和Destroyable接口的bean进行初始化和销毁操作
+
+- 打开shiro权限注解
+
+```
+<!--如果shiro注解适配在Controller上, 需注意一般此配置防止springmvc的bean配置文件中 --> 
+<aop:config proxy-target-class="true"></aop:config> 
+或
+<bean class="org.springframework.aop.framework.autoproxy.DefaultAdvisorAutoProxyCreator" depends-on="lifecycleBeanPostProcessor">
+	<property name="proxyTargetClass" value="true" />
+</bean>
+
+<bean class="  
+org.apache.shiro.spring.security.interceptor.AuthorizationAttributeSourceAdvisor">  
+    <property name="securityManager" ref="securityManager"/>  
+</bean>
+```
+	目前shiro注解包括
+	- @RequiresAuthentication: 表示当前Subject已经通过login进行了身份验证；即Subject. isAuthenticated()返回true
+	- @RequiresUser: 表示当前Subject已经身份验证或者通过记住我登录的
+	- @RequiresGuest: 表示当前Subject没有身份验证或通过记住我登录过，即是游客身份
+	- @RequiresRoles(value={“admin”, “user”}, logical= Logical.AND): 表示当前Subject需要角色admin和user
+	- @RequiresPermissions (value={“user:a”, “user:b”}, logical= Logical.OR): 表示当前Subject需要权限user:a或user:b  
