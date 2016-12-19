@@ -15,7 +15,9 @@ AuthenticationToken用于收集用户提交的身份（如用户名）及凭据�
 ![AuthenticationToken](attachment/img/4/AuthenticationToken.png)
 
 AuthenticationInfo有两个作用:
+
 1. 如果Realm是AuthenticatingRealm子类，则提供给AuthenticatingRealm内部使用的CredentialsMatcher进行凭据验证；（如果没有继承它需要在自己的Realm中自己实现验证）；
+
 2. 提供给SecurityManager来创建Subject（提供身份信息）；
 
 ![AuthenticationInfo](attachment/img/4/AuthenticationInfo.png)
